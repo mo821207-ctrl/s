@@ -5,159 +5,168 @@
 [![Stats](https://cdn.mac-stats.com/assets/images/menus.png)](https://github.com/exelban/stats/releases)
 [![Stats](https://cdn.mac-stats.com/assets/images/popups.png)](https://github.com/exelban/stats/releases)
 
-macOS system monitor in your menu bar
+在選單列監控 macOS 系統狀態
 
-## Installation
-### Manual
-You can download the latest version [here](https://github.com/exelban/stats/releases/latest/download/Stats.dmg).
-This will download a file called `Stats.dmg`. Open it and move the app to the application folder.
+## 安裝
+
+### 手動安裝
+下載最新版請點[這裡](https://github.com/exelban/stats/releases/latest/download/Stats.dmg)。
+會下載名為 `Stats.dmg` 的檔案，打開後把 App 移到「應用程式」資料夾。
 
 ### Homebrew
-To install it using Homebrew, open the Terminal app and type:
+用 Homebrew 安裝，打開終端機輸入：
 ```bash
 brew install stats
 ```
 
-### Headless (SSH)
-To install Stats remotely over SSH and set it up as a remote monitoring agent, run:
+### 無螢幕模式（SSH）
+透過 SSH 遠端安裝 Stats 並設為遠端監控代理，執行：
 ```bash
 curl -fsSL https://cdn.mac-stats.com/install.sh | bash
 ```
-The script installs the app, enables the Remote module and prints a URL with an authorization code - open it on any device and sign in to your System Stats account to authorize the machine. After that Stats starts streaming metrics to your account and is registered to launch automatically at login and restart if it stops.
-The Mac needs an active user session (a locked screen is fine) to run the app; on a fully headless machine Stats will start at the next login.
+腳本會安裝 App、啟用 Remote 模組，並印出附授權碼的網址，在任何裝置開啟並登入 System Stats 帳號授權該機器。之後 Stats 會串流數據到你的帳號，並註冊為登入時自動啟動、停止時自動重啟。
 
-### Uninstall
-Run the uninstall script bundled with the app (requires administrator privileges to remove the SMC helper):
+Mac 需要有使用者登入工作階段才能執行 App（鎖定畫面可以）；完全無螢幕的機器會在下次登入時啟動。
+
+### 解除安裝
+執行 App 內附的解除安裝腳本（移除 SMC 輔助程式需要管理員權限）：
 ```bash
 sh /Applications/Stats.app/Contents/Resources/Scripts/uninstall.sh
 ```
 
-### Legacy version
-Legacy version for older systems could be found [here](https://mac-stats.com/downloads).
+### 舊版
+舊系統用的舊版可在[這裡](https://mac-stats.com/downloads)找到。
 
-## Requirements
-Stats is supported on macOS 12 (Monterey) and newer.
-Beta versions of macOS are not supported - only stable releases.
+## 系統需求
 
-## Features
-Stats is an application that allows you to monitor your macOS system.
+Stats 支援 macOS 12（Monterey）以上。
 
- - CPU utilization
- - GPU utilization
- - Memory usage
- - Disk utilization
- - Network usage
- - Battery level
- - Fan's control (not maintained)
- - Sensors information (Temperature/Voltage/Power)
- - Bluetooth devices
- - Multiple time zone clock
+不支援 macOS Beta 版，只支援正式版。
 
-## FAQs
+## 功能
 
-### How do you change the order of the menu bar icons?
-macOS decides the order of the menu bar items not `Stats` - it may change after the first reboot after installing Stats.
+Stats 是監控 macOS 系統的應用程式。
 
-To change the order of any menu bar icon - macOS Mojave (version 10.14) and up.
+ - CPU 使用率
+ - GPU 使用率
+ - 記憶體用量
+ - 磁碟用量
+ - 網路用量
+ - 電池電量
+ - 風扇控制（不再維護）
+ - 感測器資訊（溫度／電壓／功率）
+ - 藍牙裝置
+ - 多時區時鐘
 
-1. Hold down ⌘ (command key).
-2. Drag the icon to the desired position on the menu bar.
-3. Release ⌘ (command key)
+## 常見問題
 
-### Stats icons do not appear in the menu bar
-macOS 26 introduced a new privacy control under System Settings → Menu Bar. Apps must be explicitly allowed there to display menu bar items. If Stats is running with at least one module active and one widget enabled, but none of its icons show up in the menu bar, this is almost certainly the cause. More details you can find [here](https://github.com/exelban/stats/issues/3120).
+### 如何改變選單列圖示順序？
+選單列項目的順序由 macOS 決定，不是 `Stats`，安裝後第一次重開機可能改變。
 
-**Solution:** open **System Settings → Menu Bar** and toggle **Stats** ON.
+改變任何選單列圖示順序，macOS Mojave（10.14）以上：
 
-### Desktop widgets not showing the data
-Due to a problem with high data load in the system process (`chronod`) responsible for communication between the app and widgets, communication is disabled by default on the Stats side. To enable it, the `macOS widgets` option must be enabled in the Stats settings. More details you can find [here](https://github.com/exelban/stats/issues/2733).
+1. 按住 ⌘（Command 鍵）。
+2. 把圖示拖曳到選單列上想要的位置。
+3. 放開 ⌘（Command 鍵）。
 
-**Solution:** open **Stats Settings** and toggle **macOS widgets** ON.
+### Stats 圖示沒出現在選單列
+macOS 26 在「系統設定 → 選單列」新增隱私控制，App 必須在那裡被明確允許才能顯示選單列項目。如果 Stats 有在執行、至少一個模組啟用、一個小工具啟用，但圖示都沒出現，幾乎就是這個原因。詳情請看[這裡](https://github.com/exelban/stats/issues)。
 
-### Wi-Fi network name shows Unknown
-macOS requires Location Services permission to read the Wi-Fi network name. If access for Stats is disabled, the network name may show as `Unknown` without a permission popup.
+**解法：**打開**系統設定 → 選單列**，把 **Stats** 打開。
 
-**Solution:** open **System Settings → Privacy & Security → Location Services**, make sure Location Services is enabled, and toggle **Stats** ON. Then quit and reopen Stats.
+### 桌面小工具沒顯示數據
+負責 App 與小工具溝通的系統程序（`chronod`）數據負載過高，Stats 預設關閉溝通。要啟用需在 Stats 設定打開 `macOS widgets` 選項。
 
-### How to reduce energy impact or CPU usage of Stats?
-Stats tries to be efficient as it's possible. But reading some data periodically is not a cheap task. Each module has its own "price". So, if you want to reduce energy impact from the Stats you need to disable some Stats modules. The most inefficient modules are Sensors and Bluetooth. Disabling these modules could reduce CPU usage and power efficiency by up to 50% in some cases.
+**解法：**打開 **Stats 設定**，把 **macOS widgets** 打開。
 
-### Fan control
-Fan control is in legacy mode. It does not receive any updates or fixes. It's not dropped from the app just because in the old Macs it works pretty acceptable. I'm open to accepting fixed or improvements (via PR) for this feature in case someone would like to help with that. But have no option and time to provide support for this feature.
+### Wi-Fi 名稱顯示 Unknown
+macOS 需要定位服務權限才能讀 Wi-Fi 名稱。如果 Stats 的權限關閉，名稱可能顯示 `Unknown` 且不跳權限視窗。
 
-### Sensors show incorrect CPU/GPU core count
-CPU/GPU sensors are simply thermal zones (sensors) on the CPU/GPU. They have no relation to the number of cores or specific cores.
-For example, a CPU is typically divided into two clusters: efficiency and performance. Each cluster contains multiple temperature sensors, and Stats simply displays these sensors. However, "CPU Efficient Core 1" does not represent the temperature of a single efficient core—it only indicates one of the temperature sensors within the efficiency core cluster.
-Additionally, with each new SoC, Apple changes the sensor keys. As a result, it takes time to determine which SMC values correspond to the appropriate sensors. If anyone knows how to accurately match the sensors for Apple Silicon, please contact me.
+**解法：**打開**系統設定 → 隱私權與安全性 → 定位服務**，確認定位服務開啟並把 **Stats** 打開，然後結束並重開 Stats。
 
-### App crash – what to do?
-First, ensure that you are using the latest version of Stats. There is a high chance that a fix preventing the crash has already been released. If you are already running the latest version, search both [open and closed issues](https://github.com/exelban/stats/issues?q=is%3Aissue). If the crash has already been reported, add new diagnostic information to the existing issue when comments are open instead of opening a duplicate. Otherwise, use the [bug report form](https://github.com/exelban/stats/issues/new?template=bug_report.yml) and include your Mac model, chip, macOS version and build, Stats version, steps to reproduce, and the complete crash report from Console.
+### 如何降低 Stats 的耗電或 CPU 用量？
+Stats 盡量做到高效，但定期讀取部分數據本身成本不低，每個模組都有自己的「價格」。想降低耗電就關閉部分模組。最耗能的是 Sensors 和 Bluetooth，關閉後 CPU 用量和耗電最多可降約 50%。
 
-### Why my issue was closed without any response?
-Most probably because it's a duplicated issue and there is an answer to the question, report, or proposition. Please use a search by closed issues to get an answer.
-So, if your issue was closed without any response, most probably it already has a response.
+### 風扇控制
+風扇控制是舊版模式，不再更新或修復。沒從 App 移除是因為在舊 Mac 上還算堪用。作者歡迎透過 PR 修復或改進，但沒有時間提供支援。
 
-### External API
-Stats does not collect any telemetry or analytics. The only external requests it makes are to the following APIs:
+### 感測器顯示的 CPU/GPU 核心數不正確
+CPU/GPU 感測器只是 CPU/GPU 上的溫度區域，和核心數量或特定核心無關。
 
-- https://api.mac-stats.com – For update checks
-- https://ip.mac-stats.com – For retrieving the public IPv4 and IPv6 addresses
-- https://api.github.com – Fallback for update checks
+例如 CPU 通常分為效率與效能兩個叢集，各有多個溫度感測器，Stats 只是顯示這些感測器。「CPU Efficient Core 1」不代表單一效率核心的溫度，只是效率叢集裡的一個感測器。
 
-If you have concerns about these requests, you can block these servers with a network filtering app such as Little Snitch. This disables update checks and prevents the Network module from displaying your public IP address.
+另外每代 SoC 的感測器代碼都會改變，需要時間對應 SMC 數值。知道 Apple Silicon 感測器對應方式的人請聯絡作者。
 
-### How to contribute to the project?
-If you want to develop a new feature, or you've found something that doesn't work, the first step is to open an issue so the feature or problem can be discussed. Pull requests should only be opened for existing issues and after discussion; otherwise, they may be closed automatically. There are a few cases where this can be skipped: language changes, and contributors who have already made significant contributions and whose implementations align well with the project.
+### App 當機怎麼辦？
+先確認使用最新版 Stats，修復可能已發布。已是最新版就搜尋開啟和已關閉的 issue。已有人回報就補充診斷資訊，不要重複開 issue。沒人回報就用錯誤回報表單，附上 Mac 型號、晶片、macOS 版本與 build、Stats 版本、重現步驟，以及 Console 的完整當機報告。
 
-## Open source, but not open contribution
-Stats is an open-source project: the full source code is available under the MIT license, and you are free to read it, learn from it, fork it, and build your own version of the app.
+### 為什麼我的 issue 被關閉且沒回應？
+多半是重複 issue 且已有解答，請搜尋已關閉的 issue。
 
-However, it is not an open-contribution project. Stats is developed and maintained by a single person, and keeping the project stable and coherent takes priority over accepting every proposed change. Reviewing external code, testing it across different Macs and macOS versions, and maintaining it afterward often takes more time than writing it in the first place.
+### 外部 API
+Stats 不收集任何遙測或分析數據，唯一外部請求是以下 API：
 
-For that reason, unsolicited pull requests are generally not accepted and may be closed without review. If you want to change or add something, please open an issue first so it can be discussed. The exceptions are translations and language fixes, which are always welcome, and contributions from people who have already made significant contributions to the project.
+- https://api.mac-stats.com – 檢查更新
+- https://ip.mac-stats.com – 取得公開 IPv4 和 IPv6 位址
+- https://api.github.com – 更新檢查的備援
 
-The best ways to support the project are reporting bugs, improving translations, and proposing ideas through issues.
+擔心這些請求可用 Little Snitch 之類的網路過濾 App 封鎖，代價是停用更新檢查，Network 模組也無法顯示公開 IP。
 
-## Supported languages
+### 如何貢獻專案？
+想開發新功能或發現問題，第一步是開 issue 討論。Pull Request 只接受已討論過的既有 issue，否則可能自動關閉。例外情況：語言修改、已實質貢獻過的貢獻者。
+
+## 開源，但不開放貢獻
+
+Stats 是開源專案，完整原始碼採 MIT 授權，可自由閱讀、學習、fork 和自建版本。
+
+但它不開放外部貢獻。Stats 由一人開發維護，保持專案穩定一致優先於接受所有修改。審查外部程式碼、跨不同 Mac 與 macOS 版本測試、後續維護的時間，往往比自己寫還多。
+
+因此未經討論的 Pull Request 通常不接受，可能未審查就關閉。想修改或新增功能請先開 issue 討論。例外是翻譯和語言修正，永遠歡迎，也歡迎已實質貢獻過的人。
+
+支持專案最好的方式是回報錯誤、改進翻譯、透過 issue 提議。
+
+## 支援語言
+
 - English
 - Polski
 - Українська
 - Русский
-- 中文 (简体) (thanks to [chenguokai](https://github.com/chenguokai), [Tai-Zhou](https://github.com/Tai-Zhou), and [Jerry](https://github.com/Jerry23011))
-- Türkçe (thanks to [yusufozgul](https://github.com/yusufozgul) and [setanarut](https://github.com/setanarut))
-- 한국어 (thanks to [escapeanaemia](https://github.com/escapeanaemia) and [iamhslee](https://github.com/iamhslee))
-- German (thanks to [natterstefan](https://github.com/natterstefan) and [aneitel](https://github.com/aneitel))
-- 中文 (繁體) (thanks to [iamch15542](https://github.com/iamch15542) and [jrthsr700tmax](https://github.com/jrthsr700tmax))
-- Spanish (thanks to [jcconca](https://github.com/jcconca))
-- Vietnamese (thanks to [HXD.VN](https://github.com/xuandung38))
-- French (thanks to [RomainLt](https://github.com/RomainLt))
-- Italian (thanks to [gmcinalli](https://github.com/gmcinalli))
-- Portuguese (Brazil) (thanks to [marcelochaves95](https://github.com/marcelochaves95) and [pedroserigatto](https://github.com/pedroserigatto))
-- Norwegian Bokmål (thanks to [rubjo](https://github.com/rubjo))
-- 日本語 (thanks to [treastrain](https://github.com/treastrain))
-- Portuguese (Portugal) (thanks to [AdamModus](https://github.com/AdamModus))
-- Czech (thanks to [mpl75](https://github.com/mpl75))
-- Magyar (thanks to [moriczr](https://github.com/moriczr))
-- Bulgarian (thanks to [zbrox](https://github.com/zbrox))
-- Romanian (thanks to [razluta](https://github.com/razluta))
-- Dutch (thanks to [ngohungphuc](https://github.com/ngohungphuc))
-- Hrvatski (thanks to [milotype](https://github.com/milotype))
-- Danish (thanks to [casperes1996](https://github.com/casperes1996) and [aleksanderbl29](https://github.com/aleksanderbl29))
-- Catalan (thanks to [davidalonso](https://github.com/davidalonso))
-- Indonesian (thanks to [yooody](https://github.com/yooody))
-- Hebrew (thanks to [BadSugar](https://github.com/BadSugar))
-- Slovenian (thanks to [zigapovhe](https://github.com/zigapovhe))
-- Greek (thanks to [sudoxcess](https://github.com/sudoxcess) and [vaionicle](https://github.com/vaionicle))
-- Persian (thanks to [ShawnAlisson](https://github.com/ShawnAlisson))
-- Slovenský (thanks to [martinbernat](https://github.com/martinbernat))
-- Thai (thanks to [apiphoomchu](https://github.com/apiphoomchu))
-- Estonian (thanks to [postylem](https://github.com/postylem))
-- Hindi (thanks to [patiljignesh](https://github.com/patiljignesh))
-- Finnish (thanks to [eightscrow](https://github.com/eightscrow))
-- Bengali (thanks to [adnan29979](https://github.com/adnan29979))
-- Tamil (thanks to [sabapathy7](https://github.com/sabapathy7))
+- 中文 (简体)
+- Türkçe
+- 한국어
+- German
+- 中文 (繁體)
+- Spanish
+- Vietnamese
+- French
+- Italian
+- Portuguese (Brazil)
+- Norwegian Bokmål
+- 日本語
+- Portuguese (Portugal)
+- Czech
+- Magyar
+- Bulgarian
+- Romanian
+- Dutch
+- Hrvatski
+- Danish
+- Catalan
+- Indonesian
+- Hebrew
+- Slovenian
+- Greek
+- Persian
+- Slovenský
+- Thai
+- Estonian
+- Hindi
+- Finnish
+- Bengali
+- Tamil
 
-You can help by adding a new language or improving the existing translation.
+你可以協助新增語言或改進現有翻譯。
 
-## License
+## 授權
+
 [MIT License](https://github.com/exelban/stats/blob/master/LICENSE)
